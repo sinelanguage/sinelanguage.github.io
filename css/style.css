@@ -10,7 +10,6 @@
     --skip-fg: #ffffff;
     --toggle-bg: #ffffff;
     --toggle-fg: #25394e;
-    --toggle-border: #25394e;
     --toggle-track: #d7dee7;
     --toggle-thumb: #25394e;
     color: var(--fg);
@@ -34,7 +33,6 @@
     --skip-fg: #0c1117;
     --toggle-bg: #0c1117;
     --toggle-fg: #f0f4f8;
-    --toggle-border: #f0f4f8;
     --toggle-track: #25394e;
     --toggle-thumb: #f0f4f8;
     color-scheme: dark;
@@ -91,12 +89,12 @@ body {
     gap: 0.45rem;
     margin: 0;
     padding: 0.4rem 0.55rem;
-    border: 1px solid var(--toggle-border);
+    border: 0;
     border-radius: 999px;
     background: var(--toggle-bg);
     color: var(--toggle-fg);
     cursor: pointer;
-    transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+    transition: background-color 0.2s ease, color 0.2s ease;
 }
 
 .theme-toggle:focus-visible {
