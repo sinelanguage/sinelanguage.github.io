@@ -1,6 +1,6 @@
 (function () {
   // Preview the two treatments without adding controls to the landing page.
-  const style = new URLSearchParams(location.search).get("bg") || "harmonics";
+  const style = new URLSearchParams(location.search).get("bg") || "prism";
   if (style !== "harmonics" && style !== "prism") return;
 
   const canvas = document.querySelector(".backdrop");
@@ -49,9 +49,9 @@
       float cyan = exp(-abs(c)*14.0);
       vec3 color = blue*vec3(0.03,0.42,1.0) + iris*vec3(0.59,0.31,1.0)
                  + cyan*vec3(0.04,0.94,0.98);
-      float rim = 0.39*exp(-abs(a)*290.0) + 0.24*exp(-abs(b)*420.0);
+      float rim = 0.18*exp(-abs(a)*230.0) + 0.11*exp(-abs(b)*330.0);
       float light = blue + iris + cyan;
-      return vec4(color / max(light, 0.001), 0.43*light + rim);
+      return vec4(color / max(light, 0.001), 0.29*light + rim);
     }`;
 
   const fragment = `#version 300 es
