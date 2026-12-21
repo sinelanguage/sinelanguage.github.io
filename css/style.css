@@ -148,8 +148,10 @@ section {
     gap: clamp(0.85rem, 1.8svh, 1.25rem);
 }
 
-section {
-    margin-block-start: clamp(1.75rem, 5svh, 3.25rem);
+section,
+.links,
+.logos {
+    margin-block-start: clamp(3rem, 12svh - 2.75rem, 4rem);
 }
 
 h1,
@@ -193,7 +195,6 @@ p {
     display: flex;
     flex-wrap: wrap;
     gap: 0.7rem;
-    margin-block-start: clamp(1.75rem, 5svh, 3.25rem);
 }
 
 .pill {
@@ -227,8 +228,7 @@ p {
     align-items: center;
     justify-content: space-between;
     gap: 2vw;
-    margin-block-start: clamp(2rem, 5svh, 3.25rem);
-    padding-block-start: clamp(1.75rem, 4svh, 2.75rem);
+    padding-block-start: clamp(2.5rem, 5.5svh, 3rem);
     border-block-start: 1px solid var(--toggle-track);
 }
 
@@ -275,8 +275,13 @@ p {
     }
 
     section,
-    .links {
-        margin-block-start: 2rem;
+    .links,
+    .logos {
+        margin-block-start: 3rem;
+    }
+
+    .logos {
+        padding-block-start: 2.5rem;
     }
 }
 
@@ -333,11 +338,6 @@ p {
 
     p {
         font-size: 1.15rem;
-    }
-
-    section,
-    .links {
-        margin-block-start: 2.25rem;
     }
 
     .hero,
