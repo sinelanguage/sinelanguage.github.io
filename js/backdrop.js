@@ -68,9 +68,9 @@
       vec2 p = top ? 1.0 - uv : uv;
       // Fade before reaching the intro or the last row of logos.
       float side = smoothstep(0.0, margins.x, p.x);
-      float inset = top ? margins.y : margins.z;
+      float inset = top ? margins.y * mix(0.58, 1.0, wide) : margins.z;
       float quiet = side * smoothstep(inset * 0.52, inset, p.y);
-      p *= mix(vec2(0.68, 2.4), vec2(1.0), wide);
+      p *= mix(vec2(0.76, 3.1), vec2(1.0), wide);
       if (!top) p *= vec2(1.15, 1.8);
       vec4 layer = paint(p, time + (top ? 0.0 : 1.8));
       float fade = 1.0 - smoothstep(0.09, 0.75, p.x + 0.92*p.y);
