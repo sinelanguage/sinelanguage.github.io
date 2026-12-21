@@ -8,7 +8,6 @@
     --pill-hover-fg: #ffffff;
     --skip-bg: #25394e;
     --skip-fg: #ffffff;
-    --toggle-bg: #ffffff;
     --toggle-fg: #25394e;
     --toggle-track: #d7dee7;
     --toggle-thumb: #25394e;
@@ -31,7 +30,6 @@
     --pill-hover-fg: #0c1117;
     --skip-bg: #f0f4f8;
     --skip-fg: #0c1117;
-    --toggle-bg: #0c1117;
     --toggle-fg: #f0f4f8;
     --toggle-track: #25394e;
     --toggle-thumb: #f0f4f8;
@@ -49,6 +47,8 @@ html {
 }
 
 body {
+    position: relative;
+    isolation: isolate;
     margin: 0;
     min-block-size: 100vh;
     min-block-size: 100svh;
@@ -58,6 +58,15 @@ body {
     background: var(--bg);
     color: inherit;
     transition: background-color 0.25s ease, color 0.25s ease;
+}
+
+.backdrop {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    inline-size: 100%;
+    block-size: 100%;
+    pointer-events: none;
 }
 
 .skip-link {
@@ -91,7 +100,7 @@ body {
     padding: 0.4rem 0.55rem;
     border: 0;
     border-radius: 999px;
-    background: var(--toggle-bg);
+    background: transparent;
     color: var(--toggle-fg);
     cursor: pointer;
     transition: background-color 0.2s ease, color 0.2s ease;
