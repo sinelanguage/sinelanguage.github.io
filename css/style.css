@@ -10,7 +10,6 @@
     --skip-fg: #ffffff;
     --toggle-bg: #ffffff;
     --toggle-fg: #25394e;
-    --toggle-border: #25394e;
     --toggle-track: #d7dee7;
     --toggle-thumb: #25394e;
     color: var(--fg);
@@ -34,7 +33,6 @@
     --skip-fg: #0c1117;
     --toggle-bg: #0c1117;
     --toggle-fg: #f0f4f8;
-    --toggle-border: #f0f4f8;
     --toggle-track: #25394e;
     --toggle-thumb: #f0f4f8;
     color-scheme: dark;
@@ -91,12 +89,12 @@ body {
     gap: 0.45rem;
     margin: 0;
     padding: 0.4rem 0.55rem;
-    border: 1px solid var(--toggle-border);
+    border: 0;
     border-radius: 999px;
     background: var(--toggle-bg);
     color: var(--toggle-fg);
     cursor: pointer;
-    transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+    transition: background-color 0.2s ease, color 0.2s ease;
 }
 
 .theme-toggle:focus-visible {
@@ -150,8 +148,10 @@ section {
     gap: clamp(0.85rem, 1.8svh, 1.25rem);
 }
 
-section {
-    margin-block-start: clamp(1.75rem, 5svh, 3.25rem);
+section,
+.links,
+.logos {
+    margin-block-start: clamp(3rem, 12svh - 2.75rem, 4rem);
 }
 
 h1,
@@ -195,7 +195,6 @@ p {
     display: flex;
     flex-wrap: wrap;
     gap: 0.7rem;
-    margin-block-start: clamp(1.75rem, 5svh, 3.25rem);
 }
 
 .pill {
@@ -222,6 +221,85 @@ p {
 .pill:focus-visible {
     outline: 2px solid #12a0ff;
     outline-offset: 3px;
+}
+
+.logos {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 2vw;
+    padding-block-start: clamp(2.5rem, 5.5svh, 3rem);
+    border-block-start: 1px solid var(--toggle-track);
+}
+
+.logos img {
+    min-inline-size: 0;
+    block-size: auto;
+    opacity: 0.78;
+}
+
+[data-theme="dark"] .logos img {
+    filter: brightness(0) invert(1);
+}
+
+@media (max-width: 1023px) {
+    .logos {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        justify-items: center;
+        gap: 1.75rem 5vw;
+    }
+
+    .logos img {
+        max-inline-size: 100%;
+    }
+}
+
+@media (max-width: 767px) {
+    body {
+        padding: 4.75rem clamp(1.25rem, 6vw, 2.5rem) 2.5rem;
+    }
+
+    .theme-toggle {
+        position: absolute;
+        inset-inline-end: clamp(1.25rem, 6vw, 2.5rem);
+    }
+
+    .page {
+        inline-size: 100%;
+        min-inline-size: 0;
+    }
+
+    h1 {
+        font-size: clamp(2.5rem, 12vw, 3.75rem);
+    }
+
+    section,
+    .links,
+    .logos {
+        margin-block-start: 3rem;
+    }
+
+    .logos {
+        padding-block-start: 2.5rem;
+    }
+}
+
+@media (max-width: 540px) {
+    .links {
+        display: grid;
+        grid-template-columns: auto auto auto;
+        gap: 0.65rem 0.5rem;
+    }
+
+    .pill {
+        justify-content: center;
+        padding-inline: 0.5rem;
+    }
+
+    .pill:first-child {
+        grid-column: 1 / -1;
+    }
 }
 
 @media (min-width: 768px) and (max-width: 1023px) {
@@ -260,11 +338,6 @@ p {
 
     p {
         font-size: 1.15rem;
-    }
-
-    section,
-    .links {
-        margin-block-start: 2.25rem;
     }
 
     .hero,
