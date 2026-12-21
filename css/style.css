@@ -262,6 +262,11 @@ p {
         padding: 4.75rem clamp(1.25rem, 6vw, 2.5rem) 2.5rem;
     }
 
+    .theme-toggle {
+        position: absolute;
+        inset-inline-end: clamp(1.25rem, 6vw, 2.5rem);
+    }
+
     .page {
         inline-size: 100%;
         min-inline-size: 0;
